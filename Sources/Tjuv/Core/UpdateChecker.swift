@@ -116,7 +116,9 @@ struct LatestRelease: Sendable, Equatable, Decodable {
 }
 
 enum UpdateCheck {
-    static let interval: TimeInterval = 30 * 60
+    static let interval: TimeInterval = 12 * 3600
+    /// How often the timer wakes to see whether a check is due.
+    static let pollInterval: TimeInterval = 30 * 60
 
     static func isDue(lastCheck: Date?, now: Date, interval: TimeInterval = interval) -> Bool {
         guard let lastCheck, lastCheck <= now else { return true }
@@ -177,7 +179,7 @@ enum UpdateCheck {
     }
 }
 
-/// Checks GitHub releases every 30 minutes (and on activation/wake) using conditional ETag requests.
+/// Checks GitHub releases every 12 hours (re-evaluated on activation/wake) using conditional ETag requests.
 @MainActor
 final class UpdateChecker: ObservableObject {
     static let shared = UpdateChecker()
@@ -262,7 +264,7 @@ final class UpdateChecker: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
             self?.checkIfDue()
         }
-        timer = Timer.scheduledTimer(withTimeInterval: UpdateCheck.interval, repeats: true) { [weak self] _ in
+        timer = Timer.scheduledTimer(withTimeInterval: UpdateCheck.pollInterval, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 self?.checkIfDue()
             }

@@ -129,7 +129,7 @@ stolen MacBook in a backpack stays connected to Wi-Fi and updates its live locat
 ## Updates
 
 Tjuv checks [GitHub's latest release](https://github.com/mj0lken/tjuv/releases/latest) automatically
-every 30 minutes—as well as on wake, app activation, and opening the menu bar panel—using
+every 12 hours—re-evaluated on wake, app activation, and opening the menu bar panel—using
 conditional ETag requests so it never hits GitHub API limits. When a newer version is out, a subtle
 ↑ badge appears in the menu bar (while disarmed or in standby) along with a one-click **Update**
 button in both the popover and Settings. Tjuv downloads the release zip, verifies its SHA-256
@@ -181,7 +181,7 @@ Sources/Tjuv/
   Security/ScreenLocker.swift      Immediate session lock (SACLockScreenImmediate) & lid-lock state machine
   Security/FindMyDetector.swift    NVRAM check for macOS Find My (native AirTag Offline Finding beacon)
   Core/AlarmCoordinator.swift      Central state machine (Disarmed -> Arming -> Armed -> Countdown -> Alarm)
-  Core/UpdateChecker.swift         30-minute & activation GitHub release checker with ETag caching
+  Core/UpdateChecker.swift         12-hour & activation GitHub release checker with ETag caching
   Core/UpdateInstaller.swift       SHA-256 verified, signature-checked one-click in-app updater
   Core/LaunchAtLogin.swift         SMAppService login item wrapper
   Core/IssueReport.swift           Redacted pre-filled GitHub issue builder
