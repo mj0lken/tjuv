@@ -317,13 +317,13 @@ struct SelfUpdateTests {
         }
     }
 
-    @Test("30-minute check cadence handles boundary, nil, and clock skew")
+    @Test("12-hour check cadence handles boundary, nil, and clock skew")
     func checkCadence() {
-        #expect(UpdateCheck.interval == 30 * 60)
+        #expect(UpdateCheck.interval == 12 * 3600)
         let now = Date(timeIntervalSince1970: 1_700_000_000)
         #expect(UpdateCheck.isDue(lastCheck: nil, now: now) == true)
-        #expect(UpdateCheck.isDue(lastCheck: now.addingTimeInterval(-(30 * 60 - 1)), now: now) == false)
-        #expect(UpdateCheck.isDue(lastCheck: now.addingTimeInterval(-(30 * 60)), now: now) == true)
+        #expect(UpdateCheck.isDue(lastCheck: now.addingTimeInterval(-(12 * 3600 - 1)), now: now) == false)
+        #expect(UpdateCheck.isDue(lastCheck: now.addingTimeInterval(-(12 * 3600)), now: now) == true)
         #expect(UpdateCheck.isDue(lastCheck: now.addingTimeInterval(60), now: now) == true)
     }
 

@@ -24,10 +24,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Enter Standby (Active use) if master switch is enabled
         AlarmCoordinator.shared.start()
 
-        // Start GitHub release update checker (30m cadence + ETag)
+        // Start GitHub release update checker (12h cadence + ETag)
         UpdateChecker.shared.start()
 
-        // Re-check for updates on system wake if the 30-minute interval has elapsed
+        // Re-check for updates on system wake if the 12-hour interval has elapsed
         wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didWakeNotification,
             object: nil,

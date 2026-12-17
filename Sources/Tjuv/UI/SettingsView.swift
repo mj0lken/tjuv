@@ -282,7 +282,7 @@ struct SettingsView: View {
         } header: {
             Text("Updates")
         } footer: {
-            Text("Tjuv automatically checks GitHub every 30 minutes and on wake or activation, and can download, verify, and install updates in one click.")
+            Text("Tjuv automatically checks GitHub every 12 hours and can download, verify, and install updates in one click.")
                 .foregroundStyle(.secondary)
         }
     }
